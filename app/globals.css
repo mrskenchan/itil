@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  /* Swiss Editorial / Technical Manual Surfaces */
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F0EC;
+
+  /* Crisp Hairline Borders */
+  --border-hairline: #E4E4E0;
+  --border-strong: #C9C9C2;
+
+  /* High-Contrast Ink */
+  --ink-primary: #111110;
+  --ink-secondary: #575752;
+  --ink-muted: #84847D;
+
+  /* Single Sober Technical Accent (Cobalt Blue) */
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: #EEF4FF;
+  --accent-border: #C7D9FE;
+
+  /* Subtle Category Codes (General / Servicio / Técnica) */
+  --cat-general-ink: #334155;
+  --cat-general-bg: #F1F5F9;
+  --cat-general-border: #CBD5E1;
+
+  --cat-service-ink: #0F766E;
+  --cat-service-bg: #F0FDFA;
+  --cat-service-border: #B2E6DF;
+
+  --cat-technical-ink: #9A3412;
+  --cat-technical-bg: #FFF7ED;
+  --cat-technical-border: #F5D0B5;
+}
+
+@theme inline {
+  /* Colors */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+
+  --color-cat-general-ink: var(--cat-general-ink);
+  --color-cat-general-bg: var(--cat-general-bg);
+  --color-cat-general-border: var(--cat-general-border);
+
+  --color-cat-service-ink: var(--cat-service-ink);
+  --color-cat-service-bg: var(--cat-service-bg);
+  --color-cat-service-border: var(--cat-service-border);
+
+  --color-cat-technical-ink: var(--cat-technical-ink);
+  --color-cat-technical-bg: var(--cat-technical-bg);
+  --color-cat-technical-border: var(--cat-technical-border);
+
+  /* Typography */
+  --font-display: var(--font-host-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-familjen-grotesk), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Tabular monospaced indices (01, 02, 03) */
+.index-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area helper for mobile bottom navigation & sheets */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbars on horizontal pill rails while keeping touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
