@@ -1,5 +1,11 @@
 import type { LucideIcon } from "lucide-react";
-import { Compass, FileText, Crosshair, Layers } from "lucide-react";
+import {
+  Compass,
+  FileText,
+  Crosshair,
+  Layers,
+  BookOpen,
+} from "lucide-react";
 
 export interface NavItem {
   id: "estrategias" | "casos" | "radar" | "repaso";
@@ -36,6 +42,40 @@ export const NAV_ITEMS: NavItem[] = [
     index: "04",
     label: "Repaso",
     href: "/repaso",
+    icon: Layers,
+  },
+];
+
+export type Eval3TabId = "practicas" | "caso-dsi" | "repaso";
+
+export interface Eval3NavItem {
+  id: Eval3TabId;
+  index: string;
+  label: string;
+  mobileLabel: string;
+  icon: LucideIcon;
+}
+
+export const EVAL3_NAV_ITEMS: Eval3NavItem[] = [
+  {
+    id: "practicas",
+    index: "01",
+    label: "34 Prácticas",
+    mobileLabel: "34 Prácticas",
+    icon: BookOpen,
+  },
+  {
+    id: "caso-dsi",
+    index: "02",
+    label: "Caso DSI",
+    mobileLabel: "Caso DSI",
+    icon: FileText,
+  },
+  {
+    id: "repaso",
+    index: "03",
+    label: "Repaso Ev. 3",
+    mobileLabel: "Repaso Ev. 3",
     icon: Layers,
   },
 ];
